@@ -47,6 +47,11 @@ const router = createRouter({
               path: 'profile',
               component: Profile,
               meta: { navKey: 'profile', menuIndex: 5 }
+            },
+            {
+              path : 'register',
+              component : Register,
+              meta : {navKey : 'register',menuIndex : 3}
             }
           ]
         },

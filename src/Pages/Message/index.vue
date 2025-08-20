@@ -37,7 +37,7 @@
                 <el-tag style="margin-right: 10px;margin-bottom: 20px;" type="primary">数组</el-tag>
             </div>
             <div class="title-button">
-                <el-button style="width: 100%;" type="primary">开始挑战</el-button>
+                <el-button @click="passToChanllage()" style="width: 100%;" type="primary">开始挑战</el-button>
             </div>
         </el-card>
     </div>
@@ -216,6 +216,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import img from '../../assets/self-img.png'
+import { useRouter } from 'vue-router';
+const router = useRouter()
 const topicList = ref([
     {
         ID: '1001',
@@ -253,6 +255,9 @@ const topicList = ref([
         passRate: '51.7%'
     }
 ])
+const passToChanllage = () => {
+    router.push('/home/register')
+}
 
 </script>
 
@@ -263,6 +268,25 @@ const topicList = ref([
     font-weight: bold;
     margin-bottom: 10px;
 }
+
+@media (max-width:768px) {
+    .right-news{
+        flex-direction: column;
+        .large-card{
+            margin-bottom: 15px;
+        }
+        .small-card{
+            margin-bottom: 15px;
+        }
+    }
+    .next-content{
+        flex-direction: column;
+        .content-smallcard{
+            margin-bottom: 15px;
+        }
+    }
+}
+
 
 .right-news {
     width: 100%;

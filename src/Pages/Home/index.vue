@@ -72,8 +72,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-const router = useRouter()
+import { useRoute } from 'vue-router';
 const route = useRoute()
 const activeIndex: any = ref("0")
 watch(() => route.meta.menuIndex, (newIndex) => {
@@ -92,10 +91,15 @@ const handlerSelect = (index:any) => {
     height: 100%;
     display: flex;
 
-    .home-left {
-        width: 176px;
-        margin-right: 30px;
+    @media (max-width : 768px) {
+        .home-left{
+            display: none;
+        }
+    }
 
+    .home-left {
+        width: 20%;
+        margin-right: 30px;
         .el-card {
             border-radius: 10px;
 
@@ -132,8 +136,10 @@ const handlerSelect = (index:any) => {
         }
     }
 
+
     .home-right {
-        width: calc(100% - 176px);
+        flex : 1;
+        width: 70%;
     }
 }
 </style>
